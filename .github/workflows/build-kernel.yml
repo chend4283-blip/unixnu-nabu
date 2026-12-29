@@ -56,10 +56,12 @@ jobs:
           # wrong and mig_init() trips. This snapshot is the tree the kernel actually builds on.
           git clone --depth 1 https://github.com/Lux12138/UniXNU.git UniXNU
           cd UniXNU
-          # NativeMetal gitlink 6dcd4cbb... was reclaimed upstream (fetch 422 / not our ref);
-          # the nabu defconfig does not enable Metal. Unbind it so the other submodules init cleanly.
-          git config -f .gitmodules --remove-section submodule.drivers/NativeMetal || true
-          git submodule deinit -f drivers/NativeMetal || true
+          # NativeMetal gitlink 6dcd4cbb... was reclaimed upstream (fetch 422 / not our ref).
+          # Repoint it to the current remote HEAD so `git submodule update` keeps the tree intact;
+          # the nabu defconfig does not build Metal.
+          NM=$(git ls-remote https://github.com/UniXNU/NativeMetal.git HEAD | cut -f1)
+          git fetch -q --depth 1 https://github.com/UniXNU/NativeMetal.git "$NM"
+          git update-index --cacheinfo 160000,"$NM",drivers/NativeMetal
           git submodule update --init --recursive --depth 1 || true
 
       - name: Select defconfig
