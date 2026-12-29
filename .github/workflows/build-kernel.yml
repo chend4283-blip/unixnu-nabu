@@ -5,7 +5,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    # arm64 macOS pool is capacity-starved (2026-11 onward, jobs queued/cancelled with no steps);
+    # Intel macos-26-intel (x86_64) is allocatable. Compile target is explicit -arch arm64.
+    runs-on: macos-26-intel
     timeout-minutes: 350
     env:
       GITHUB_TOKEN: ${{ secrets.GH_PAT }}
