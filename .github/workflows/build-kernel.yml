@@ -54,7 +54,13 @@ jobs:
           # Upstream UniXNU was tried and rejected: its newer MIG path passes -mach_msg2 to
           # clang, and xnu-10063 needs the oldest iig behaviour or the reply-size metadata is
           # wrong and mig_init() trips. This snapshot is the tree the kernel actually builds on.
-          git clone --recurse-submodules --depth 1 --shallow-submodules https://github.com/Lux12138/UniXNU.git UniXNU
+          git clone --depth 1 https://github.com/Lux12138/UniXNU.git UniXNU
+          cd UniXNU
+          # NativeMetal gitlink 6dcd4cbb... was reclaimed upstream (fetch 422 / not our ref);
+          # the nabu defconfig does not enable Metal. Unbind it so the other submodules init cleanly.
+          git config -f .gitmodules --remove-section submodule.drivers/NativeMetal || true
+          git submodule deinit -f drivers/NativeMetal || true
+          git submodule update --init --recursive --depth 1 || true
 
       - name: Select defconfig
         run: |
