@@ -6,19 +6,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo linux-ok
-  mac15:
-    runs-on: macos-15
+  intel26:
+    runs-on: macos-26-intel
     steps:
-      - run: sw_vers && echo mac15-ok
-  mac26:
-    runs-on: macos-26
-    steps:
-      - run: sw_vers && echo mac26-ok
-  xcode27:
-    runs-on: xcode-27
-    steps:
-      - run: sw_vers && echo xcode27-ok
-  mac15intel:
+      - run: uname -m && sw_vers && echo intel26-ok
+  intel15:
     runs-on: macos-15-intel
     steps:
-      - run: sw_vers && echo mac15intel-ok
+      - run: uname -m && sw_vers && echo intel15-ok
